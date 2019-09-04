@@ -65,7 +65,7 @@ Parameters:
 
 Response: Current temperature as float in Celcius. 
 
-**I2C Read IO expander"
+**I2C Read IO expander**
 
 Reads a PCA8575 IO expander via I2C (if connected).
 
@@ -75,7 +75,7 @@ Parameters:
 Response: int16, value read from the IO expander.
 
 
-**I2C Write to IO expander"
+**I2C Write to IO expander**
 
 Writes a bitmask to a PCA8575 IO expander via I2C (if connected).
 
