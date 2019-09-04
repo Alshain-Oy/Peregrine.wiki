@@ -1,6 +1,110 @@
 # Peregrine Motion Controller manual
+A language/implementation free description of functions and parameters for Peregrine Motion Controller.
 
 ## Main functions
+**Status**
+
+Requests current status from the controller.
+
+Response:
+* Position, int32, current position in motor steps (if in open loop mode) or in encoder steps (in closed loop mode).
+* Speed, int16, current speed in motor/encoder steps.
+* RUNNING, boolean, true if controller is moving towards target.
+* EMG_STOP, boolean, true if emergency stop is on.
+* LIMIT+, boolean, true if positive limit switch is triggered.
+* LIMIT-, boolean, true if negative limit switch is triggered.
+* FDIR, boolean, true if FDIR routine is activated (e.g. motor is stalled).
+* CL, boolean, true if controller is in closed loop mode.
+
+**Move**
+
+Commands the controller to move the motor into target position with given speed and acceleration.
+
+Parameters:
+* Position, int32, target position in motor steps (if in open loop mode) or in encoder steps (in closed loop mode).
+* Speed, int16, target (maximum) speed that the motion profile should reach, in motor/encoder steps per second depending on the control mode.
+* Acceleration, int16, target acceleration that the motion profile should obey, in same units as former parameters, not used when controller is in closed loop mode with path planning turned on.
+
+**Move with status**
+
+Combines move command with status query, accepts same parameters as move and returns status query.
+
+**Write**
+
+Writes a parameter to the controller. (All values are set back to their default values when the controller is rebooted).
+
+Parameters:
+* Key, int32, which parameter to write, see section "Parameters" for more info.
+* Value, int32, parameter value to be written.
+
+**Read**
+
+Reads a parameter from the controller.
+
+Parameters:
+* Key, int32, which parameter to read, see section "Parameters" for more info.
+
+
+**Halt**
+
+Triggers emergency stop on the controller.
+
+**Set position**
+
+Sets current position to given value.
+
+Parameters:
+* Position, int32, set current position as given (in motor steps or encoder steps depending on the control mode)
+
+**I2C Read Temperature**
+
+Reads a LM75-compatible temperature sensor via the I2C bus (if connected).
+
+Parameters:
+* Address, int32, I2C-address for the temperature sensor.
+
+Response: Current temperature as float in Celcius. 
+
+**I2C Read IO expander"
+
+Reads a PCA8575 IO expander via I2C (if connected).
+
+Parameters:
+* Address, int32, I2C-address for the IO expander.
+
+Response: int16, value read from the IO expander.
+
+
+**I2C Write to IO expander"
+
+Writes a bitmask to a PCA8575 IO expander via I2C (if connected).
+
+Parameters:
+* Address, int32, I2C-address for the IO expander.
+* Value, int32, bitmask for the the IO expander.
+
+
+**Memory read**
+
+Reads a word from the on-board EEPROM.
+
+Parameters:
+* Address, int32, starting address for reading 4 consecutive bytes from the EEPROM.
+
+Reponse: int32, value read from the EEPROM.
+
+**Memory write**
+
+Write a word to the on-board EEPROM.
+
+Parameters:
+* Address, int32, starting address for the 4-byte write.
+* Value, int32, value to be written into the EEPROM.
+
+
+**Set hires mode**
+
+Sets the motor driver into high resolution mode (1/256 microstepping).
 
 ## Parameters
 
